@@ -1,0 +1,5 @@
+{
+  "name": "Invoice Master & Inventory System",
+  "description": "A comprehensive invoice management system with smart calendar, shipment tracking, and accurate inventory remaining calculation.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,436 @@
+{
+  "entities": {
+    "OrderEditLog": {
+      "title": "Order Edit Log",
+      "description": "A log of an edit made to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "field": { "type": "string" },
+        "oldValue": { "type": "any" },
+        "newValue": { "type": "any" },
+        "operator": { "type": "string" },
+        "timestamp": { "type": "timestamp" }
+      },
+      "required": ["orderId", "field", "operator", "timestamp"]
+    },
+    "InvoiceRecord": {
+      "title": "Invoice Record",
+      "description": "A record extracted from an invoice image.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "phone": { "type": "string" },
+        "allowCampaign": { "type": "boolean" },
+        "allowSMS": { "type": "boolean" },
+        "attribute1": { "type": "string" },
+        "attribute2": { "type": "string" },
+        "attribute3": { "type": "string" },
+        "channel": { "type": "string" },
+        "sfNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "orderId": { "type": "string" },
+        "orderDate": { "type": "string" },
+        "orderProductName1": { "type": "string" },
+        "orderProductQTY1": { "type": "string" },
+        "orderProductName2": { "type": "string" },
+        "orderProductQTY2": { "type": "string" },
+        "orderProductName3": { "type": "string" },
+        "orderProductQTY3": { "type": "string" },
+        "orderProductName4": { "type": "string" },
+        "orderProductQTY4": { "type": "string" },
+        "orderProductName5": { "type": "string" },
+        "orderProductQTY5": { "type": "string" },
+        "giftList": { "type": "string" },
+        "giftDelivery": { "type": "string" },
+        "shipTotal": { "type": "number" },
+        "remarks": { "type": "string" },
+        "deliveryDate": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "orderTime": { "type": "number" },
+        "shipMethod1": { "type": "string" },
+        "shipLocation1": { "type": "string" },
+        "shipDate1": { "type": "string" },
+        "shipProducts1": { "type": "string" },
+        "productRemaining1": { "type": "string" },
+        "shipRemaining1": { "type": "string" },
+        "status1": { "type": "string", "enum": ["done", "pending", "checked"] },
+        "sfNumber1": { "type": "string" },
+        "csName1": { "type": "string" },
+        "shipMethod2": { "type": "string" },
+        "shipLocation2": { "type": "string" },
+        "shipDate2": { "type": "string" },
+        "shipProducts2": { "type": "string" },
+        "productRemaining2": { "type": "string" },
+        "shipRemaining2": { "type": "string" },
+        "status2": { "type": "string", "enum": ["done", "pending", "checked"] },
+        "sfNumber2": { "type": "string" },
+        "csName2": { "type": "string" },
+        "shipMethod3": { "type": "string" },
+        "shipLocation3": { "type": "string" },
+        "shipDate3": { "type": "string" },
+        "shipQTYProducts3": { "type": "string" },
+        "productRemaining3": { "type": "string" },
+        "shipRemaining3": { "type": "string" },
+        "status3": { "type": "string", "enum": ["done", "pending", "checked"] },
+        "sfNumber3": { "type": "string" },
+        "csName3": { "type": "string" },
+        "noReply": { "type": "boolean" },
+        "cs": { "type": "string" },
+        "csName": { "type": "string" },
+        "invoiceUrl": { "type": "string" },
+        "imagePath": { "type": "string" },
+        "status": { "type": "string", "enum": ["done", "pending", "checked"] },
+        "createdAt": { "type": "timestamp" },
+        "isDuplicate": { "type": "boolean" },
+        "duplicateType": { "type": "string", "enum": ["existing", "batch"] },
+        "updatedAt": { "type": "timestamp" },
+        "giftDeliveryStatus1": { "type": "string", "enum": ["done", "pending"] },
+        "giftDeliveryStatus2": { "type": "string", "enum": ["done", "pending"] },
+        "giftDeliveryStatus3": { "type": "string", "enum": ["done", "pending"] },
+        "gift1": { "type": "string" },
+        "gift2": { "type": "string" },
+        "gift3": { "type": "string" },
+        "1shipproducts1": { "type": "string" },
+        "1shipproductsqty1": { "type": "string" },
+        "1shipproducts2": { "type": "string" },
+        "1shipproductsqty2": { "type": "string" },
+        "1shipproducts3": { "type": "string" },
+        "1shipproductsqty3": { "type": "string" },
+        "1shipproducts4": { "type": "string" },
+        "1shipproductsqty4": { "type": "string" },
+        "1shipproducts5": { "type": "string" },
+        "1shipproductsqty5": { "type": "string" },
+        "1shipproducts6": { "type": "string" },
+        "1shipproductsqty6": { "type": "string" },
+        "1shipproducts7": { "type": "string" },
+        "1shipproductsqty7": { "type": "string" },
+        "1shipproducts8": { "type": "string" },
+        "1shipproductsqty8": { "type": "string" },
+        "1shipproducts9": { "type": "string" },
+        "1shipproductsqty9": { "type": "string" },
+        "1shipproducts10": { "type": "string" },
+        "1shipproductsqty10": { "type": "string" },
+        "2shipproducts1": { "type": "string" },
+        "2shipproductsqty1": { "type": "string" },
+        "2shipproducts2": { "type": "string" },
+        "2shipproductsqty2": { "type": "string" },
+        "2shipproducts3": { "type": "string" },
+        "2shipproductsqty3": { "type": "string" },
+        "2shipproducts4": { "type": "string" },
+        "2shipproductsqty4": { "type": "string" },
+        "2shipproducts5": { "type": "string" },
+        "2shipproductsqty5": { "type": "string" },
+        "2shipproducts6": { "type": "string" },
+        "2shipproductsqty6": { "type": "string" },
+        "2shipproducts7": { "type": "string" },
+        "2shipproductsqty7": { "type": "string" },
+        "2shipproducts8": { "type": "string" },
+        "2shipproductsqty8": { "type": "string" },
+        "2shipproducts9": { "type": "string" },
+        "2shipproductsqty9": { "type": "string" },
+        "2shipproducts10": { "type": "string" },
+        "2shipproductsqty10": { "type": "string" },
+        "3shipproducts1": { "type": "string" },
+        "3shipproductsqty1": { "type": "string" },
+        "3shipproducts2": { "type": "string" },
+        "3shipproductsqty2": { "type": "string" },
+        "3shipproducts3": { "type": "string" },
+        "3shipproductsqty3": { "type": "string" },
+        "3shipproducts4": { "type": "string" },
+        "3shipproductsqty4": { "type": "string" },
+        "3shipproducts5": { "type": "string" },
+        "3shipproductsqty5": { "type": "string" },
+        "3shipproducts6": { "type": "string" },
+        "3shipproductsqty6": { "type": "string" },
+        "3shipproducts7": { "type": "string" },
+        "3shipproductsqty7": { "type": "string" },
+        "3shipproducts8": { "type": "string" },
+        "3shipproductsqty8": { "type": "string" },
+        "3shipproducts9": { "type": "string" },
+        "3shipproductsqty9": { "type": "string" },
+        "3shipproducts10": { "type": "string" },
+        "3shipproductsqty10": { "type": "string" }
+      },
+      "required": ["uid", "name", "orderId", "phone"]
+    },
+    "Memo": {
+      "title": "Memo",
+      "description": "A quick note or task for CS.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "text": { "type": "string" },
+        "status": { "type": "string", "enum": ["done", "pending"] },
+        "csName": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "completedAt": { "type": "timestamp" },
+        "completedBy": { "type": "string" }
+      },
+      "required": ["uid", "text", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "status": { "type": "string", "enum": ["approved", "pending", "denied"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "status"]
+    },
+    "UploadHistory": {
+      "title": "Upload History",
+      "description": "Log of a batch upload operation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "channel": { "type": "string", "enum": ["website", "offline", "online", "merger"] },
+        "fileCount": { "type": "integer" },
+        "successCount": { "type": "integer" },
+        "duplicateCount": { "type": "integer" },
+        "errorCount": { "type": "integer" },
+        "uploadId": { "type": "string" },
+        "type": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "batchName": { "type": "string" }
+      },
+      "required": ["uid", "timestamp", "channel"]
+    },
+    "DataProcessingSettings": {
+      "title": "Data Processing Settings",
+      "description": "Default mapping settings for the data processing system.",
+      "type": "object",
+      "properties": {
+        "defaultMapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "output": { "type": "string" },
+              "input": { "type": "string" },
+              "isManual": { "type": "boolean" },
+              "formula": { "type": "string" }
+            }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ProblemLog": {
+      "title": "Problem Log",
+      "description": "A log of a problem or issue encountered in the system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "number": { "type": "integer" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "solved"] },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["number", "description", "status"]
+    },
+    "DailyQuota": {
+      "title": "Daily Quota",
+      "description": "Daily delivery quota and usage count.",
+      "type": "object",
+      "properties": {
+        "count": { "type": "integer" },
+        "quota": { "type": "integer" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["count", "quota", "updatedAt"]
+    },
+    "TimeTreeRecord": {
+      "title": "Time Tree Record",
+      "description": "A record uploaded from Time Tree excel.",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string" },
+        "phoneRaw": { "type": "string" },
+        "eventName": { "type": "string" },
+        "description": { "type": "string" },
+        "startDate": { "type": "timestamp" },
+        "createdAt": { "type": "timestamp" },
+        "uploadedBy": { "type": "string" }
+      },
+      "required": ["phone", "eventName", "startDate", "createdAt"]
+    },
+    "TimeTreeMappingRule": {
+      "title": "Time Tree Mapping Rule",
+      "description": "Rules for mapping Time Tree fields to Template fields.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "fieldMapping": { "type": "object" },
+        "fixedValues": { "type": "object" },
+        "ignoredFields": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["name", "fieldMapping", "createdAt"]
+    },
+    "CalendarSettings": {
+      "title": "Calendar Settings",
+      "description": "User-specific calendar display settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayFields": { "type": "object" },
+        "groupingRules": { "type": "object" },
+        "colors": { "type": "object" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "displayFields", "groupingRules", "colors"]
+    },
+    "WaybillTemplate": {
+      "title": "Waybill Template",
+      "description": "Custom layout and style for waybills.",
+      "type": "object",
+      "properties": {
+        "logo": { "type": "object" },
+        "fields": { "type": "array" },
+        "styles": { "type": "object" },
+        "productListStyle": { "type": "string", "enum": ["list", "table"] },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["logo", "fields", "styles", "productListStyle"]
+    },
+    "DailyReport": {
+      "title": "Daily Report",
+      "description": "A record of a generated daily report archive.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "generatedAt": { "type": "timestamp" },
+        "recordCount": { "type": "integer" },
+        "generatedBy": { "type": "string" }
+      },
+      "required": ["fileName", "fileUrl", "generatedAt", "recordCount", "generatedBy"]
+    },
+    "MonitorQueueItem": {
+      "title": "Monitor Queue Item",
+      "description": "An item in the monitor queue awaiting confirmation.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "invoiceId": { "type": "string" },
+        "addedAt": { "type": "timestamp" },
+        "status": { "type": "string", "enum": ["pending", "checked"] }
+      },
+      "required": ["orderId", "invoiceId", "addedAt", "status"]
+    },
+    "MonitorSettings": {
+      "title": "Monitor Settings",
+      "description": "Configuration for anomaly detection rules.",
+      "type": "object",
+      "properties": {
+        "rules": { "type": "object" },
+        "updatedAt": { "type": "timestamp" }
+      }
+    },
+    "AbbrevRulesSettings": {
+      "title": "Abbreviation Rules Settings",
+      "description": "Default abbreviation rules for product names.",
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "keyword": { "type": "string" },
+              "abbreviation": { "type": "string" }
+            }
+          }
+        },
+        "updatedAt": { "type": "timestamp" },
+        "updatedBy": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/order_edit_logs/{logId}": {
+      "schema": "OrderEditLog",
+      "description": "Collection of order edit logs."
+    },
+    "/monitorQueue/{orderId}": {
+      "schema": "MonitorQueueItem",
+      "description": "Collection of orders awaiting confirmation in the Monitor module."
+    },
+    "/monitorSettings/{settingId}": {
+      "schema": "MonitorSettings",
+      "description": "Global settings for anomaly detection rules."
+    },
+    "/dailyReports/{reportId}": {
+      "schema": "DailyReport",
+      "description": "Collection of archived daily reports."
+    },
+    "/waybill_templates/{templateId}": {
+      "schema": "WaybillTemplate",
+      "description": "Collection of waybill templates."
+    },
+    "/dailyQuotas/{dateStr}": {
+      "schema": "DailyQuota",
+      "description": "Collection of daily delivery quotas."
+    },
+    "/problemLogs/{logId}": {
+      "schema": "ProblemLog",
+      "description": "Collection of problem logs and system issues."
+    },
+    "/records/{recordId}": {
+      "schema": "InvoiceRecord",
+      "description": "Collection of processed records (similar to invoices)."
+    },
+    "/settings/dataProcessing": {
+      "schema": "DataProcessingSettings",
+      "description": "Global settings for data processing mapping."
+    },
+    "/settings/abbrevRules": {
+      "schema": "AbbrevRulesSettings",
+      "description": "Global settings for abbreviation rules."
+    },
+    "/uploadHistory/{historyId}": {
+      "schema": "UploadHistory",
+      "description": "Log of batch upload operations."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "InvoiceRecord",
+      "description": "Collection of extracted invoice records."
+    },
+    "/memos/{memoId}": {
+      "schema": "Memo",
+      "description": "Collection of CS memos and tasks."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and permissions."
+    },
+    "/timetree_records/{recordId}": {
+      "schema": "TimeTreeRecord",
+      "description": "Collection of Time Tree records."
+    },
+    "/timetree_mapping_rules/{ruleId}": {
+      "schema": "TimeTreeMappingRule",
+      "description": "Collection of Time Tree mapping rules."
+    },
+    "/calendarSettings/{userId}": {
+      "schema": "CalendarSettings",
+      "description": "User-specific calendar display settings."
+    }
+  }
+}

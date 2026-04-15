@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (
+          (request.auth.token.email_verified == true && 
+           'email' in request.auth.token && 
+           (request.auth.token.email.lower() == "info@nesturehk.com" || request.auth.token.email.lower() == "puiyannn0601@gmail.com")) || 
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+        );
+    }
+
+    function isApproved() {
+      return isAuthenticated() && 
+        (
+          (request.auth.token.email_verified == true && 
+           'email' in request.auth.token && 
+           (request.auth.token.email.lower() == "info@nesturehk.com" || request.auth.token.email.lower() == "puiyannn0601@gmail.com")) || 
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved')
+        );
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // invoices & records: 所有已登入用戶可讀取所有數據
+    match /invoices/{document} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    match /records/{document} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /dailyQuotas/{document} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /settings/{document} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() || (isAuthenticated() && document == "abbrevRules");
+    }
+
+    // users 集合：用戶可讀取自己的資料，批准用戶可讀取所有
+    match /users/{userId} {
+      allow read: if isApproved() || (isAuthenticated() && request.auth.uid == userId);
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAdmin() || (isAuthenticated() && request.auth.uid == userId && request.resource.data.status == resource.data.status && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+    
+    // 其他集合：所有已登入用戶可讀寫
+    match /memos/{document} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /order_edit_logs/{document} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /excel_backups/{document} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}
